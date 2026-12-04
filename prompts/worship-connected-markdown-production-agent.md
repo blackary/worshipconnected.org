@@ -2783,12 +2783,6 @@ The daily readings in this household worship guide have a few questions. However
 
 <p><img src="/static/img/family_worship_study_ed-copy_page_6.png" width="33" height = "33"> How do you see Jesus Christ in the text(s)?</p>
 
-### Catechism
-
-<div><small><i>If desired, parents can work through the Shorter Catechism in a year, 2 questions a week most weeks.</i></small></div>
-
-WSC X, Y; Children's X, Y
-
 ### Praise (any or all)
 
 Psalm "from bulletin"
@@ -2799,6 +2793,12 @@ Psalm "from bulletin"
 
 1. Pray that you would hide the word read and preached in your hearts, and bring forth its fruit in your lives.
 2. Pray for a member of our church, for your family, and for a non-Christian friend or family member.
+
+### Catechism
+
+<div><small><i>If desired, parents can work through the Shorter Catechism in a year, 2 questions a week most weeks.</i></small></div>
+
+WSC X, Y; Children's X, Y
 ```
 
 ## Monday Template (`template-mon.md`)
@@ -2844,6 +2844,28 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See Saturday for authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, pom
+
+### Prayer
+
+1. P1
+2. Pray for a specific application from yesterday’s sermons.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -2887,28 +2909,6 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See Saturday for authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, pom
-
-### Prayer
-
-1. P1
-2. Pray for a specific application from yesterday’s sermons.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
 ```
 
 ## Tuesday Template (`template-tue.md`)
@@ -2954,6 +2954,28 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See Saturday for authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, pom
+
+### Prayer
+
+1. P1
+2. Give thanks for something from last Lord’s Day’s sermons.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -2997,28 +3019,6 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See Saturday for authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, pom
-
-### Prayer
-
-1. P1
-2. Give thanks for something from last Lord’s Day’s sermons.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
 ```
 
 ## Wednesday Template (`template-wed.md`)
@@ -3064,6 +3064,28 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See Saturday for authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, pom
+
+### Prayer
+
+1. P1
+2. Pray for change in you from last Lord’s Day’s sermons.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -3107,28 +3129,6 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See Saturday for authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, pom
-
-### Prayer
-
-1. P1
-2. Pray for change in you from last Lord’s Day’s sermons.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
 ```
 
 ## Thursday Template (`template-thu.md`)
@@ -3174,6 +3174,28 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See Saturday for authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, POM
+
+### Prayer
+
+1. P1
+2. Pray for the preparation for preaching God’s Word this Lord's Day.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -3217,28 +3239,6 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See Saturday for authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, POM
-
-### Prayer
-
-1. P1
-2. Pray for the preparation for preaching God’s Word this Lord's Day.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
 ```
 
 ## Friday Template (`template-fri.md`)
@@ -3284,6 +3284,28 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See Saturday for authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, pom
+
+### Prayer
+
+1. P1
+2. Pray for the hearing of God’s Word preached this Lord’s Day’s.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -3327,28 +3349,6 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See Saturday for authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, pom
-
-### Prayer
-
-1. P1
-2. Pray for the hearing of God’s Word preached this Lord’s Day’s.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
 ```
 
 ## Saturday Template (`template-sat.md`)
@@ -3394,6 +3394,30 @@ delete above header if no optional reading
 2. Q2
 3. Q3
 
+### Notes
+
+(See below for all authors.)	
+
+notes
+
+### Swedish Method questions
+
+![](/static/img/family_worship_study_ed-swedish_questions.png)
+
+<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
+
+### Praise
+
+Psalm nn, pom
+
+### Prayer
+
+1. P1
+2. Pray for the reading and preaching of God’s word tomorrow.
+3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
+
+<div><small><i>PasteInFromSaturdayInThePrintedWC</i></small></div>
+
 ## Catechism
 
 {%include "partials/catechism-picker.html" %}
@@ -3437,28 +3461,4 @@ _Question text_
 Answer text
 
 </div>
-
-### Notes
-
-(See below for all authors.)	
-
-notes
-
-### Swedish Method questions
-
-![](/static/img/family_worship_study_ed-swedish_questions.png)
-
-<div><small><i>See the Sunday notes for meaning of the symbols.</i></small></div>
-
-### Praise
-
-Psalm nn, pom
-
-### Prayer
-
-1. P1
-2. Pray for the reading and preaching of God’s word tomorrow.
-3. Pray for a member of our church, for your family, and for a non-Christian friend/family member.
-
-<div><small><i>PasteInFromSaturdayInThePrintedWC</i></small></div>
 ```
