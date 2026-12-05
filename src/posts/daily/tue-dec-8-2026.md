@@ -34,11 +34,7 @@ Luke 10:17-24
 
 ### Questions
 
-<div><small><i>(Some read the ?s before the Because the Lord loves Zion most, He is at work in her. He, the Most High Himself, will establish her. He brought her into existence. He makes her firm and stable. Spurgeon notes that *when the numbers of the faithful are increased by the new birth, the Lord proves himself to be the [one who builds up] the church*. And to be born into God’s church is cause for great joy, as we saw in Luke 10:20.
-
-The New English Bible translates the first part of v. 5 as *Zion shall be called a mother in whom men of every race are born*. For many evangelical Christians that idea sounds worriedly Roman Catholic. Yet Calvin (one who is very much NOT Roman Catholic) says *I will begin with the Church, into whose bosom God is pleased to collect his children, not only that by her aid and ministry they may be nourished so long as they are babes and children, but may also be guided by her maternal care until they grow up to manhood, and, finally, attain to the perfection of faith. What God has thus joined, let not man put asunder (Mark 10:9): to those to whom he is a Father, the Church must also be a mother*.
-
-The citizens of the city of God are born again into the church. Therefore, we read in Acts 2:47 that *the Lord added to the church daily those who were being saved* (NKJV)./ ask them after.)</i></small></div>
+<div><small><i>(some read the ?s before notes, then ask them after)</i></small></div>
 
 1. In what ways is the church our mother?
 2. How is someone added to the church?
@@ -48,7 +44,11 @@ The citizens of the city of God are born again into the church. Therefore, we re
 
 (See Saturday for authors.)	
 
-notes
+Because the Lord loves Zion most, He is at work in her. He, the Most High Himself, will establish her. He brought her into existence. He makes her firm and stable. Spurgeon notes that *when the numbers of the faithful are increased by the new birth, the Lord proves himself to be the [one who builds up] the church*. And to be born into God’s church is cause for great joy, as we saw in Luke 10:20.
+
+The New English Bible translates the first part of v. 5 as *Zion shall be called a mother in whom men of every race are born*. For many evangelical Christians that idea sounds worriedly Roman Catholic. Yet Calvin (one who is very much NOT Roman Catholic) says *I will begin with the Church, into whose bosom God is pleased to collect his children, not only that by her aid and ministry they may be nourished so long as they are babes and children, but may also be guided by her maternal care until they grow up to manhood, and, finally, attain to the perfection of faith. What God has thus joined, let not man put asunder (Mark 10:9): to those to whom he is a Father, the Church must also be a mother*.
+
+The citizens of the city of God are born again into the church. Therefore, we read in Acts 2:47 that *the Lord added to the church daily those who were being saved* (NKJV).
 
 ### Swedish Method questions
 
