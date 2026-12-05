@@ -34,13 +34,7 @@ Luke 10:1-16
 
 ### Questions
 
-<div><small><i>(Some read the ?s before the In Luke 10:13-14 Jesus said that Tyre and Sidon would have repented if they had seen the miracles that Jesus’s disciples did. But in our reading here in Isaiah, we find they didn’t repent in their day. Because of their sin and rebellion God brought judgment.
-
-Tyre and Sidon were both coastal towns in Phoenicia. They were prosperous from their trading. Both Tyre and Sidon were guilty of pride, believing they could control their destiny. Yet God was going to take away their ships and their means of gathering wealth.
-
-And Isaiah makes it clear that this is God’s doing. *Who has planned this against Tyre? … The Lord of Armies has planned it* (vs 8-9). God is a righteous judge and will bring down the proud.
-
-Yet, we must remember, Jesus said Tyre and Sidon will fare slightly better in the final judgment than Chorazin, Bethsaida, and Capernaum because these three cities had Jesus and His gospel presented to them, yet they rejected Him. So, you too have Jesus’s gospel given to you. Do not reject Him who speaks!/ ask them after.)</i></small></div>
+<div><small><i>(Some read the ?s before the notes / ask them after.)</i></small></div>
 
 1. Why were Chorazin, Bethsaida, and Capernaum to be judged?
 2. Why were Tyre and Sidon to be judged?
@@ -50,7 +44,13 @@ Yet, we must remember, Jesus said Tyre and Sidon will fare slightly better in th
 
 (See Saturday for authors.)	
 
-notes
+In Luke 10:13-14 Jesus said that Tyre and Sidon would have repented if they had seen the miracles that Jesus’s disciples did. But in our reading here in Isaiah, we find they didn’t repent in their day. Because of their sin and rebellion God brought judgment.
+
+Tyre and Sidon were both coastal towns in Phoenicia. They were prosperous from their trading. Both Tyre and Sidon were guilty of pride, believing they could control their destiny. Yet God was going to take away their ships and their means of gathering wealth.
+
+And Isaiah makes it clear that this is God’s doing. *Who has planned this against Tyre? … The Lord of Armies has planned it* (vs 8-9). God is a righteous judge and will bring down the proud.
+
+Yet, we must remember, Jesus said Tyre and Sidon will fare slightly better in the final judgment than Chorazin, Bethsaida, and Capernaum because these three cities had Jesus and His gospel presented to them, yet they rejected Him. So, you too have Jesus’s gospel given to you. Do not reject Him who speaks!
 
 ### Swedish Method questions
 
