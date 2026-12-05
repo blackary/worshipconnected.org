@@ -34,11 +34,7 @@ Luke 10:25-42
 
 ### Questions
 
-<div><small><i>(Some read the ?s before the God cares about mercy—the Bible in the Old Testament is clear about that. Jesus, God the Son, continues that care in the New Testament. It would be terribly foolish to develop from v.5 a transactional approach to giving mercy—I’ll give mercy merely so that I can get mercy. Although The reality is that those who don’t show mercy cannot expect to receive mercy—like the reality that those who don’t forgive cannot expect to receive forgiveness. Our receiving mercy in response to giving mercy is a merciful blessing of God. We can never outgive God. He will, out of His abundant mercy, return mercy to us as we give it out to others.
-
-Because we have received mercy, we are to be merciful. And what is it to be merciful? Hendriksen suggests that *mercy is love for those in misery and a forgiving spirit toward the sinner. It embraces both the kindly feeling and the kindly act. We see it exemplified in the parable of The Good Samaritan (Luke 10:29-37), and especially in Christ, the merciful High priest (Heb. 2:17)*. Note that in this definition it involves both feelings and actions. But what should you do if you don’t feel merciful? Repent, and be merciful.
-
-Those acts of mercy can vary as much as the situations that we see vary. Be merciful and be blessed./ ask them after.)</i></small></div>
+<div><small><i>(some read the ?s before notes, then ask them after)</i></small></div>
 
 1. What does it mean to be merciful?
 2. Why should we be merciful?
@@ -48,7 +44,11 @@ Those acts of mercy can vary as much as the situations that we see vary. Be merc
 
 (See Saturday for authors.)	
 
-notes
+God cares about mercy—the Bible in the Old Testament is clear about that. Jesus, God the Son, continues that care in the New Testament. It would be terribly foolish to develop from v.5 a transactional approach to giving mercy—I’ll give mercy merely so that I can get mercy. Although The reality is that those who don’t show mercy cannot expect to receive mercy—like the reality that those who don’t forgive cannot expect to receive forgiveness. Our receiving mercy in response to giving mercy is a merciful blessing of God. We can never outgive God. He will, out of His abundant mercy, return mercy to us as we give it out to others.
+
+Because we have received mercy, we are to be merciful. And what is it to be merciful? Hendriksen suggests that *mercy is love for those in misery and a forgiving spirit toward the sinner. It embraces both the kindly feeling and the kindly act. We see it exemplified in the parable of The Good Samaritan (Luke 10:29-37), and especially in Christ, the merciful High priest (Heb. 2:17)*. Note that in this definition it involves both feelings and actions. But what should you do if you don’t feel merciful? Repent, and be merciful.
+
+Those acts of mercy can vary as much as the situations that we see vary. Be merciful and be blessed.
 
 ### Swedish Method questions
 
