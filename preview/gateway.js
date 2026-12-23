@@ -41,6 +41,10 @@ const Gateway = (() => {
   }
   function serialize(data) {
     const {body,...front}=data;
+    // Browser JSON serializes dates to strings. Restore a YAML timestamp for Eleventy.
+    if(typeof front.date==='string' && /^\d{4}-\d{2}-\d{2}T/.test(front.date) && Number.isFinite(Date.parse(front.date))) {
+      front.date=new Date(front.date);
+    }
     return '---\n'+jsyaml.dump(front,{lineWidth:-1})+'---\n'+body;
   }
   async function publish(changes) {

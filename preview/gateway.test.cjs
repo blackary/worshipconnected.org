@@ -20,7 +20,7 @@ function setup({user=true,conflict=false,truncated=false}={}) {
     assert.ok(response);
     return {ok:!(conflict&&method==='PATCH'),status:422,json:()=>response};
   }
-  const ctx={window:{netlifyIdentity:{currentUser:()=>user?{jwt:async()=>'fake'}:null}},fetch,jsyaml:{dump:()=>''}};
+  const ctx={window:{netlifyIdentity:{currentUser:()=>user?{jwt:async()=>'fake'}:null}},fetch,jsyaml:{dump:front=>JSON.stringify({timestamp:typeof front.date?.toISOString==='function'})}};
   const gateway=vm.runInNewContext(fs.readFileSync(__dirname+'/gateway.js','utf8')+'\nGateway',ctx);
   return {gateway,calls};
 }
@@ -46,4 +46,11 @@ test('no authenticated user, incomplete tree, or concurrent ref change fails clo
     await assert.rejects(gateway.publish([post]));
     assert.equal(calls.length,opts.conflict?5:opts.truncated?2:0);
   }
+});
+
+test('restore the YAML timestamp type without modifying the browser draft',()=>{
+  const {gateway}=setup();
+  const data={...post.data,date:'2026-12-29T08:00:00.000Z'};
+  assert.match(gateway.serialize(data),/"timestamp":true/);
+  assert.equal(typeof data.date,'string');
 });
