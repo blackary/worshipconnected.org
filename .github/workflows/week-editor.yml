@@ -1,0 +1,33 @@
+name: Week editor browser tests
+on:
+  push:
+    branches: [preview/editor-comparison]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix preview playwright@1.55.1 js-yaml@4
+          cd preview
+          npx playwright install chromium
+      - run: |
+          mkdir -p _site/static node_modules
+          cp -r src/static/img _site/static/
+          ln -s ../preview/node_modules/js-yaml node_modules/js-yaml
+          CONTEXT=deploy-preview REVIEW_ID=31 node preview/build.js
+          node --test preview/gateway.test.cjs
+          node preview/browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week-layouts
+          path: week-*.png
