@@ -13,10 +13,10 @@ CMS.registerEventListener({
       dialog.style.cssText='max-width:min(380px,86vw);padding:24px;border:1px solid #aac1bb;border-radius:12px;color:#173f37;background:white;font:16px/1.55 system-ui';
       const note=document.createElement('p');
       note.textContent='Saved locally. Review '+path+' before committing to the public test branch.';
-      const link=document.createElement('a');
-      link.href='../review/';
+      const link=document.createElement('button');
+      link.onclick=()=>location.assign('../review/');
       link.textContent='Review draft →';
-      link.style.cssText='display:inline-block;color:white;background:#205747;padding:10px;border-radius:6px';
+      link.style.cssText='cursor:pointer;display:inline-block;color:white;background:#205747;padding:10px;border-radius:6px';
       const cancel=document.createElement('button');
       cancel.textContent='Keep local';
       cancel.style.cssText='padding:10px;margin-left:12px;cursor:pointer';
