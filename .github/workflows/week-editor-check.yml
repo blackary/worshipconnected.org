@@ -1,0 +1,38 @@
+name: Week editor isolation checks
+on:
+  push:
+    branches: [release/week-editor]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the unchanged site and compare every file
+        run: |
+          set -eu
+          npm install --no-audit --no-fund
+          git archive origin/master | tar -x -C "$(mkdir -p "$RUNNER_TEMP/original" && echo "$RUNNER_TEMP/original")"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/original/node_modules"
+          (cd "$RUNNER_TEMP/original" && npm run build > "$RUNNER_TEMP/original.log")
+          npm run build > "$RUNNER_TEMP/candidate.log"
+          npm install --prefix week-editor --ignore-scripts --no-audit --no-fund
+          node week-editor/build.js
+          diff -r "$RUNNER_TEMP/original/_site/admin" _site/admin
+          diff -rq --exclude=admin-week "$RUNNER_TEMP/original/_site" _site
+          echo "Unchanged files:"
+          find "$RUNNER_TEMP/original/_site" -type f | wc -l
+      - name: Exercise preview and production routes with mocked writes
+        run: |
+          node --test week-editor/gateway.test.cjs
+          npm install --prefix week-editor --ignore-scripts --no-fund --no-audit playwright@1.55.1
+          (cd week-editor && npx playwright install --only-shell chromium)
+          node week-editor/browser.test.cjs

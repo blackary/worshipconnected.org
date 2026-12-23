@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Week editor · Worship Connected</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213e37;background:#f5f4ee;font:15px/1.5 system-ui,sans-serif}
+header,.bar,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#173f37;color:white;padding:18px max(5%,calc((100% - 1160px)/2));justify-content:space-between}
+header strong,h1,h2{font-family:Georgia,serif;font-weight:normal}header strong{font-size:23px}
+a{color:inherit}header a{color:#fff4d2;font-weight:600}
+main{width:min(1160px,90%);margin:26px auto}h1{font-size:clamp(25px,4vw,36px);margin:0}
+.bar{margin:20px 0;justify-content:space-between}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ced6ce;border-radius:7px;padding:9px 12px}
+button{cursor:pointer;font-weight:550}button:hover{background:#edf3ec}button:disabled{opacity:.45;cursor:default}
+button.primary,.active,.active:hover{color:white;background:#206253;border-color:#206253}
+input,textarea,select{width:100%;min-width:0}input[type=date]{width:auto}textarea{font:15px/1.65 ui-monospace,monospace;resize:vertical;min-height:390px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+.grid{display:grid;grid-template-columns:minmax(245px,29%) 1fr;gap:24px;align-items:start}
+section,aside{background:white;border:1px solid #dcdfd6;border-radius:13px;min-width:0}
+section{padding:clamp(14px,3vw,28px)}aside{padding:10px}
+nav button,#results button{display:block;text-align:left;width:100%;border:none;padding:11px 12px;margin:3px 0}
+small{display:block;font-size:13px;opacity:.8;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#results{max-height:300px;overflow:auto}#results:not(:empty){border-bottom:2px solid #ccd6cf;padding-bottom:10px}
+#title{font:25px Georgia,serif}#status{font-size:14px;color:#48635a;flex:1}
+details{margin:16px 0}summary{cursor:pointer;font-weight:600}
+#reading{font:17px/1.55 Georgia,serif;white-space:normal;overflow-wrap:anywhere;color:#263934;max-width:68ch}
+#reading :is(h1,h2,h3,h4){font-weight:700;line-height:1.25;color:#173f37;margin:1.35em 0 .45em}
+#reading h3{font-size:1.22em}
+#reading>:first-child{margin-top:0}
+#reading p{margin:.45em 0}
+#reading :is(ol,ul){padding-inline-start:1.55em;margin:.5em 0}
+#reading li{margin:.32em 0;padding-inline-start:.15em}
+#reading li>p:first-child{margin-top:0}
+#reading li::marker{color:#206253;font-weight:600}
+#reading li :is(ol,ul){margin:.35em 0;padding-inline-start:1.25em}
+#reading li li{margin:.12em 0}
+#reading pre{white-space:pre-wrap}
+#reading img{max-width:100%;height:auto;vertical-align:middle}
+#reading p:has(>img:first-child[width="33"]){position:relative;padding-left:45px;min-height:33px;margin:.85em 0}
+#reading p>img:first-child[width="33"]{position:absolute;left:0;top:0}
+#reading small{display:inline;white-space:normal;overflow:visible;font-size:.87em}
+#reading blockquote{margin:1em 0;padding-left:1em;border-left:3px solid #b7cec4}
+#reading a:empty{display:none}
+#reading a{overflow-wrap:anywhere}
+#reading hr{border:0;border-top:1px solid #d1ded8}
+#reading{padding:12px 0;border-block:1px solid #d1ded8}
+#reading li>p{margin:.25em 0}
+#reading li>p:first-child{margin-top:0}
+#reading a{color:#206253;text-underline-offset:.16em}
+#notice{margin:0;color:#4e625a}.wide{width:100%}#actions{margin-top:15px}
+@media(max-width:740px){.grid{display:block}aside{margin-bottom:15px}nav{display:flex;overflow-x:auto}nav button{min-width:124px;max-width:150px}main{width:94%;margin-top:14px}header{padding:14px 4%}input,select,textarea{font-size:16px}#days small{max-width:122px}.line{gap:7px}}
+</style>
+</head>
+<body>
+<header><strong>Worship Connected</strong><a href="/admin/" hidden>Original admin</a></header>
+<main>
+<p id="notice">Drafts stay in this browser. Publishing updates the live site.</p>
+<div class="line"><button id="login">Sign in with Netlify Identity</button>
+<button data-auth disabled id="sync">Refresh posts</button></div>
+<p id="receipt" role="status"></p><div id="workspace">
+<div class="bar"><h1 id="week">Loading weeks…</h1><div class="line">
+<button id="prev" aria-label="Previous week">←</button><input id="jump" type="date" aria-label="Jump to date"><button id="next" aria-label="Next week">→</button>
+</div></div>
+<div class="grid">
+<aside>
+<input type="search" id="find" placeholder="Search title, passage or date" aria-label="Search all posts">
+<div id="results"></div><nav id="days" aria-label="Posts this week"></nav>
+<button id="prepare" class="wide">Prepare next week</button>
+</aside>
+<section>
+<div class="line"><strong id="day"></strong><span id="status" role="status"></span></div>
+<form id="form" hidden>
+<label for="title">Title</label><input id="title" required>
+<label for="description">Description</label><input id="description">
+<details><summary>Post details</summary>
+<label for="author">Author</label><input id="author">
+<div id="relation"><label for="weekly_post">Related weekly overview</label><select id="weekly_post"></select></div>
+<label for="tags">Tags, separated by commas</label><input id="tags" list="options"><datalist id="options"></datalist>
+</details>
+<div class="bar"><strong>Content</strong><button type="button" id="toggle">Preview Markdown</button></div>
+<textarea id="body" aria-label="Markdown content" spellcheck="true"></textarea><article hidden id="reading"></article>
+<div class="line" id="actions"><button class="primary">Save draft</button><button type="button" data-auth disabled id="commit">Publish post</button>
+<button type="button" data-auth disabled id="batch">Publish week’s drafts</button>
+<button type="button" id="download">Download Markdown</button><button type="button" id="reset">Reset post</button></div>
+</form>
+</section></div></div></main>
+<script src="yaml.js"></script>
+<script src="markdown-it.min.js"></script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="login.js"></script><script src="gateway.js"></script>
+<script src="purify.min.js"></script><script src="editor.js"></script><script src="sync.js"></script>
+</body></html>
