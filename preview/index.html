@@ -33,9 +33,12 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
-<header><strong>Worship Connected</strong><a href="sveltia/">Try Sveltia CMS ↗</a></header>
+<header><strong>Worship Connected</strong><a href="../">All editors</a></header>
 <main>
-<p id="notice">Week editor preview · Changes stay in this browser. Sveltia has a separate copy of the latest three weeks.</p>
+<p id="notice">Drafts stay in this browser. Commits are public on the test branch editor-staging-31 only.</p>
+<div class="line"><button id="login">Sign in with Netlify Identity</button>
+<button data-auth disabled id="sync">Refresh from test branch</button></div>
+<p id="receipt" role="status"></p><div id="workspace">
 <div class="bar"><h1 id="week">Loading weeks…</h1><div class="line">
 <button id="prev" aria-label="Previous week">←</button><input id="jump" type="date" aria-label="Jump to date"><button id="next" aria-label="Next week">→</button>
 </div></div>
@@ -57,10 +60,14 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:600}
 </details>
 <div class="bar"><strong>Content</strong><button type="button" id="toggle">Preview Markdown</button></div>
 <textarea id="body" aria-label="Markdown content" spellcheck="true"></textarea><article hidden id="reading"></article>
-<div class="line" id="actions"><button class="primary">Save draft</button><button type="button" id="download">Download Markdown</button><button type="button" id="reset">Reset post</button></div>
+<div class="line" id="actions"><button class="primary">Save draft</button><button type="button" data-auth disabled id="commit">Commit post to test branch</button>
+<button type="button" data-auth disabled id="batch">Commit week’s drafts</button>
+<button type="button" id="download">Download Markdown</button><button type="button" id="reset">Reset post</button></div>
 </form>
-</section></div></main>
-<script src="yaml.js"></script>
+</section></div></div></main>
+<script src="../yaml.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
-<script src="editor.js"></script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="../login.js"></script><script src="../gateway.js"></script>
+<script src="editor.js"></script><script src="sync.js"></script>
 </body></html>

@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const storageKey = 'worship-week-preview-v1';
+const storageKey = 'worship-week-staging-31-v2';
 const fields = ['title','description','author','weekly_post','body'];
 const dayName = date => format(date,{weekday:'long'});
 const format = (date, opts) => new Date(date).toLocaleDateString('en-US',{timeZone:'UTC',...opts});
@@ -74,12 +74,12 @@ async function openPost(p) {
   render();
   try {
     const id=key(p);
-    let data=drafts[id]?.data||cache.get(id);
+    let data=drafts[id]?.data||cache.get(p.base);
     if(!data && p.source) {
-      const res=await fetch('entries/'+p.type+'/'+encodeURIComponent(p.slug)+'.json');
+      const res=await fetch('../entries/'+p.type+'/'+encodeURIComponent(p.slug)+'.json');
       if(!res.ok) throw Error('Could not load this post. Select it again to retry.');
       data=await res.json();
-      cache.set(id,data);
+      cache.set(p.base,data);
     }
     if(request!==pending) return;
     entry=data||blank(p);
@@ -171,12 +171,13 @@ el('download').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 async function init() {
-  const response=await fetch('index.json');
+  const response=await fetch('../index.json');
   if(!response.ok) throw Error('Could not load the post index');
   const {posts,tags}=await response.json();
   originals=posts;
   try {drafts=JSON.parse(localStorage.getItem(storageKey)||'{}');} catch {}
   for(const tag of tags) el('options').append(new Option(tag,tag));
-  openPost(posts.find(p=>p.type==='weekly'));
+  await openPost(posts.find(p=>p.type==='weekly'));
+  if(window.netlifyIdentity?.currentUser()) await refreshBranch();
 }
 init().catch(error=>{el('week').textContent=error.message;});
