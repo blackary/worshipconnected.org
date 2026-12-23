@@ -73,3 +73,7 @@ write('sveltia/sveltia.js',read('preview/sveltia.js'));
 for(const file of ['login.js','gateway.js']) write(file,read('preview/'+file));
 write('yaml.js',read('node_modules/js-yaml/dist/js-yaml.min.js'));
 console.log('Editor preview',posts.length,'posts,',files.length,'Sveltia samples');
+
+for(const [src,dest] of [['dompurify/dist/purify.min.js','purify.min.js'],['markdown-it/dist/markdown-it.min.js','markdown-it.min.js']]){
+  write('week/'+dest,read('preview/node_modules/'+src));
+}

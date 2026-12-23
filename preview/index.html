@@ -38,7 +38,17 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:600}
 #reading li :is(ol,ul){margin:.35em 0;padding-inline-start:1.25em}
 #reading li li{margin:.12em 0}
 #reading pre{white-space:pre-wrap}
-#reading img{max-width:100%}
+#reading img{max-width:100%;height:auto;vertical-align:middle}
+#reading p:has(>img:first-child[width="33"]){position:relative;padding-left:45px;min-height:33px;margin:.85em 0}
+#reading p>img:first-child[width="33"]{position:absolute;left:0;top:0}
+#reading small{display:inline;white-space:normal;overflow:visible;font-size:.87em}
+#reading blockquote{margin:1em 0;padding-left:1em;border-left:3px solid #b7cec4}
+#reading a:empty{display:none}
+#reading a{overflow-wrap:anywhere}
+#reading hr{border:0;border-top:1px solid #d1ded8}
+#reading{padding:12px 0;border-block:1px solid #d1ded8}
+#reading li>p{margin:.25em 0}
+#reading li>p:first-child{margin-top:0}
 #reading a{color:#206253;text-underline-offset:.16em}
 #notice{margin:0;color:#4e625a}.wide{width:100%}#actions{margin-top:15px}
 @media(max-width:740px){.grid{display:block}aside{margin-bottom:15px}nav{display:flex;overflow-x:auto}nav button{min-width:124px;max-width:150px}main{width:94%;margin-top:14px}header{padding:14px 4%}input,select,textarea{font-size:16px}#days small{max-width:122px}.line{gap:7px}}
@@ -78,8 +88,8 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:600}
 </form>
 </section></div></div></main>
 <script src="../yaml.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="markdown-it.min.js"></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script src="../login.js"></script><script src="../gateway.js"></script>
-<script src="editor.js"></script><script src="sync.js"></script>
+<script src="purify.min.js"></script><script src="editor.js"></script><script src="sync.js"></script>
 </body></html>

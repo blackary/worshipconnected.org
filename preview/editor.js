@@ -145,10 +145,26 @@ el('form').onsubmit=e=>{e.preventDefault();save();};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
 el('toggle').onclick=()=>{
   if(!el('reading').hidden) return editMode();
-  if(!window.markdownit){el('status').textContent='Markdown preview unavailable. Try reloading.';return;}
-  const markdown=window.markdownit({html:false});
-  markdown.disable('image');
-  el('reading').innerHTML=markdown.render(el('body').value);
+  if(!window.markdownit||!window.DOMPurify?.isSupported){el('status').textContent='Markdown preview unavailable. Try reloading.';return;}
+  const markdown=window.markdownit({html:true});
+  const fragment=DOMPurify.sanitize(markdown.render(el('body').value),{
+    RETURN_DOM_FRAGMENT:true,
+    ALLOWED_TAGS:'p br div span small i em b strong s del sub sup h1 h2 h3 h4 h5 h6 blockquote code pre hr ol ul li a img'.split(' '),
+    ALLOWED_ATTR:['href','src','alt','title','width','height','start'],
+    ALLOW_DATA_ATTR:false, ALLOW_ARIA_ATTR:false
+  });
+  for(const img of fragment.querySelectorAll('img')){
+    const src=img.getAttribute('src')||'';
+    if(!/^\/static\/img\/[\w.%/-]+$/i.test(src)||!new URL(src,location.href).pathname.startsWith('/static/img/')){
+      img.replaceWith(document.createTextNode(img.alt||''));
+    }
+  }
+  for(const a of fragment.querySelectorAll('a')){
+    if(!a.textContent.trim()&&!a.querySelector('img')) {a.remove();continue;}
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+  }
+  el('reading').replaceChildren(fragment);
   el('reading').hidden=false;
   el('body').hidden=true;
   el('toggle').textContent='Edit Markdown';

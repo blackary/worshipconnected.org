@@ -3,4 +3,4 @@
   command = "npm run build"
 
 [context.deploy-preview]
-  command = "npm run build && node preview/build.js"
+  command = "npm run build && if [ \"$REVIEW_ID\" = 31 ]; then npm install --prefix preview --ignore-scripts --no-audit --no-fund && node preview/build.js && node --test preview/gateway.test.cjs; fi"
