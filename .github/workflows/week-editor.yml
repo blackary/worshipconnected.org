@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,7 @@ jobs:
       - run: |
           npm install --ignore-scripts --no-audit --no-fund --prefix preview playwright@1.55.1 js-yaml@4
           cd preview
-          npx playwright install chromium
+          npx playwright install --only-shell chromium
       - run: |
           mkdir -p _site/static node_modules
           cp -r src/static/img _site/static/
