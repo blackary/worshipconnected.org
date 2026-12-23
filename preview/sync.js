@@ -1,5 +1,14 @@
+const connection=document.createElement('p');
+connection.setAttribute('role','status');
+connection.style.margin='8px 0';
+el('sync').parentElement.after(connection);
+function access(ready,message) {
+  connection.textContent=message;
+  for(const id of ['commit','batch']) el(id).disabled=!ready;
+}
+access(false,'Sign in here to check access to the test branch. Local drafts work without signing in.');
 async function refreshBranch() {
-  if(!originals || !identity?.currentUser()) return;
+  if(!originals || !selected || !identity?.currentUser()) return;
   if(dirty&&!save()) return;
   const status=el('status');
   const id=key(selected);
@@ -7,8 +16,9 @@ async function refreshBranch() {
   el('form').hidden=true;
   el('workspace').inert=true;
   try {
+    access(false,'Signed in. Checking Git Gateway…');
     status.textContent='Checking test branch…';
-    const {files}=await Gateway.snapshot();
+    const {files,head}=await Gateway.snapshot();
     const next=originals.filter(p=>files.get(p.source)===p.base);
     const known=new Set(next.map(p=>p.source));
     for(const [source,base] of files) {
@@ -23,9 +33,10 @@ async function refreshBranch() {
     originals=next.sort((a,b)=>b.date.localeCompare(a.date));
     const target=all().find(p=>key(p)===id)||at(week,'weekly')||make(week,'weekly');
     await openPost(target);
+    access(true,'Connected to '+Gateway.branch+' · '+head.slice(0,8)+' · '+next.length+' posts');
     if(drafts[id] && (files.get('src/posts/'+id+'.md')??null)!==(drafts[id].meta.base??null))
       status.textContent='Stale draft. Download it before resetting to the current version.';
-  } catch(error) {status.textContent=error.message;el('form').hidden=!entry;}
+  } catch(error) {access(false,"Could not refresh the test branch. "+error.message);status.textContent=error.message;el('form').hidden=!entry;}
   finally {el('workspace').inert=false;}
 }
 async function commitDrafts(wholeWeek) {
