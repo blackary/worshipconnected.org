@@ -26,8 +26,20 @@ small{display:block;font-size:13px;opacity:.8;font-weight:400;overflow:hidden;wh
 #results{max-height:300px;overflow:auto}#results:not(:empty){border-bottom:2px solid #ccd6cf;padding-bottom:10px}
 #title{font:25px Georgia,serif}#status{font-size:14px;color:#48635a;flex:1}
 details{margin:16px 0}summary{cursor:pointer;font-weight:600}
-#reading{font:18px/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-#reading p{margin:.5em 0}#reading img{max-width:100%}
+#reading{font:17px/1.55 Georgia,serif;white-space:normal;overflow-wrap:anywhere;color:#263934;max-width:68ch}
+#reading :is(h1,h2,h3,h4){font-weight:700;line-height:1.25;color:#173f37;margin:1.35em 0 .45em}
+#reading h3{font-size:1.22em}
+#reading>:first-child{margin-top:0}
+#reading p{margin:.45em 0}
+#reading :is(ol,ul){padding-inline-start:1.55em;margin:.5em 0}
+#reading li{margin:.32em 0;padding-inline-start:.15em}
+#reading li>p:first-child{margin-top:0}
+#reading li::marker{color:#206253;font-weight:600}
+#reading li :is(ol,ul){margin:.35em 0;padding-inline-start:1.25em}
+#reading li li{margin:.12em 0}
+#reading pre{white-space:pre-wrap}
+#reading img{max-width:100%}
+#reading a{color:#206253;text-underline-offset:.16em}
 #notice{margin:0;color:#4e625a}.wide{width:100%}#actions{margin-top:15px}
 @media(max-width:740px){.grid{display:block}aside{margin-bottom:15px}nav{display:flex;overflow-x:auto}nav button{min-width:124px;max-width:150px}main{width:94%;margin-top:14px}header{padding:14px 4%}input,select,textarea{font-size:16px}#days small{max-width:122px}.line{gap:7px}}
 </style>
