@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Review Sveltia draft</title>
+<style>
+body{background:#f6f5ef;color:#173f37;font:16px/1.5 system-ui;margin:4% auto;width:92%;max-width:1100px}
+h1,h2{font-family:Georgia,serif;font-weight:normal}a{color:inherit}
+button{background:#205747;color:white;border:0;border-radius:8px;font:inherit;padding:10px 15px;margin:5px;cursor:pointer}
+button:disabled{opacity:.5}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px;font-size:14px}
+</style></head><body>
+<a href="../">All editors</a> · <a href="../sveltia/">Back to Sveltia</a>
+<h1>Review Sveltia draft</h1>
+<p>Committing makes this Markdown public on GitHub on editor-staging-31. The live site stays unchanged.</p>
+<button id="login">Sign in with Netlify Identity</button>
+<button id="commit" disabled>Commit to test branch</button>
+<p id="message" role="status"></p>
+<main><section><h2>Current file</h2><pre id="current"></pre></section>
+<section><h2>Your draft</h2><pre id="draft"></pre></section></main>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="../login.js"></script><script src="../yaml.js"></script><script src="../gateway.js"></script>
+<script>
+const button=document.getElementById('commit'), message=document.getElementById('message');
+const change=JSON.parse(sessionStorage.getItem('sveltia-review')||'null');
+async function review(){
+  try {
+    if(!change) throw Error('Save a post in Sveltia first.');
+    Gateway.check(change.path);
+    document.getElementById('draft').textContent=Gateway.serialize(change.data);
+    message.textContent=change.path;
+    if(!identity?.currentUser()) return;
+    const {files}=await Gateway.snapshot();
+    const sha=files.get(change.path)??null;
+    document.getElementById('current').textContent=sha?Gateway.serialize(await Gateway.read(sha)):'New file';
+    if(sha!==change.base) throw Error('This copy is out of date. Compare the versions below and apply your edits in the week editor.');
+    button.disabled=false;
+  } catch(e){message.textContent=e.message;}
+}
+button.onclick=async()=>{
+  button.disabled=true;
+  try {
+    const sha=await Gateway.publish([change]);
+    sessionStorage.removeItem('sveltia-review');
+    message.textContent='Committed to staging · '+sha.slice(0,8);
+  } catch(e){message.textContent=e.message;button.disabled=false;}
+};
+window.addEventListener('signed-in',review);
+identity?.on('init',review);
+review();
+</script></body></html>
